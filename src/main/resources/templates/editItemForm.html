@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать товар</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">Складской Учет</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/items">Товары</a></li>
+                    <li><a href="/logout" class="btn btn-danger">Выход</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1>Редактировать товар</h1>
+            
+            <form th:action="@{/editItem/{id}(id=${item.id})}" method="post">
+                <div class="form-group">
+                    <label for="name">Название товара: *</label>
+                    <input type="text" id="name" name="name" th:value="${item.name}" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Описание:</label>
+                    <textarea id="description" name="description" class="form-control" rows="4" th:text="${item.description}"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">Цена (руб.): *</label>
+                    <input type="number" id="price" name="price" th:value="${item.price}" class="form-control" min="0" required>
+                </div>
+                
+                <div class="actions">
+                    <button type="submit" class="btn btn-success">Сохранить изменения</button>
+                    <a th:href="@{/items/{id}(id=${item.id})}" class="btn btn-secondary">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки организации - PRO СКЛАД</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">PRO СКЛАД</div>
+                <nav>
+                    <a th:href="@{/}">Главная</a>
+                    <a th:href="@{/items}">Товары</a>
+                    <a th:href="@{/stocks}">Склады</a>
+                    <a th:href="@{/receipts}">Приемки</a>
+                    <a th:href="@{/transfers}">Перемещения</a>
+                    <a th:href="@{/writeOffs}">Списания</a>
+                    <a th:href="@{/documents}">Документы</a>
+                    <a th:href="@{/settings}" class="active">Настройки</a>
+                    <a th:href="@{/logout}">Выход</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Настройки организации</h1>
+        
+        <div th:if="${param.success}" class="success-message">
+            Настройки успешно сохранены!
+        </div>
+        
+        <form th:action="@{/settings}" th:object="${settings}" method="post" class="settings-form">
+            
+            <div class="form-section">
+                <h2>Основная информация</h2>
+                
+                <div class="form-group">
+                    <label for="organizationType">Тип организации:</label>
+                    <select id="organizationType" th:field="*{organizationType}" required>
+                        <option value="IP">Индивидуальный предприниматель (ИП)</option>
+                        <option value="OOO">Общество с ограниченной ответственностью (ООО)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="organizationName">Наименование организации:</label>
+                    <input type="text" id="organizationName" th:field="*{organizationName}" 
+                           placeholder="ИП Иванов Иван Иванович" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="inn">ИНН:</label>
+                    <input type="text" id="inn" th:field="*{inn}" 
+                           placeholder="123456789012" maxlength="12" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ogrn">ОГРН/ОГРНИП:</label>
+                    <input type="text" id="ogrn" th:field="*{ogrn}" 
+                           placeholder="123456789012345" maxlength="15">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Контактная информация</h2>
+                
+                <div class="form-group">
+                    <label for="address">Адрес:</label>
+                    <textarea id="address" th:field="*{address}" rows="3" 
+                              placeholder="г. Краснодар, ул. Красная, д. 1" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="text" id="phone" th:field="*{phone}" 
+                           placeholder="+7 (861) 123-45-67">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" th:field="*{email}" 
+                           placeholder="info@example.com">
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Ответственные лица</h2>
+                
+                <div class="form-group">
+                    <label for="directorName">Руководитель (ФИО):</label>
+                    <input type="text" id="directorName" th:field="*{directorName}" 
+                           placeholder="Иванов Иван Иванович">
+                </div>
+                
+                <div class="form-group">
+                    <label for="accountantName">Главный бухгалтер (ФИО):</label>
+                    <input type="text" id="accountantName" th:field="*{accountantName}" 
+                           placeholder="Петрова Мария Сергеевна">
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2>Банковские реквизиты</h2>
+                
+                <div class="form-group">
+                    <label for="bankName">Наименование банка:</label>
+                    <input type="text" id="bankName" th:field="*{bankName}" 
+                           placeholder="ПАО Сбербанк">
+                </div>
+                
+                <div class="form-group">
+                    <label for="bik">БИК:</label>
+                    <input type="text" id="bik" th:field="*{bik}" 
+                           placeholder="040349602" maxlength="9">
+                </div>
+                
+                <div class="form-group">
+                    <label for="checkingAccount">Расчетный счет:</label>
+                    <input type="text" id="checkingAccount" th:field="*{checkingAccount}" 
+                           placeholder="40802810123456789012" maxlength="20">
+                </div>
+                
+                <div class="form-group">
+                    <label for="correspondentAccount">Корреспондентский счет:</label>
+                    <input type="text" id="correspondentAccount" th:field="*{correspondentAccount}" 
+                           placeholder="30101810600000000602" maxlength="20">
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Сохранить настройки</button>
+                <a th:href="@{/}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 PRO СКЛАД. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>

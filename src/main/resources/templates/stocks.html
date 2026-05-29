@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Список складов - PRO СКЛАД</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">PRO СКЛАД</a>
+            <nav>
+                <ul>
+                    <li><a href="/stockItems">Сводка по товарам</a></li>
+                    <li><a href="/receipts">Операции</a></li>
+                    <li><a href="/profile">Профиль</a></li>
+                    <li><a href="/logout" class="btn-auth">Выйти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1 class="page-title">СПИСОК СКЛАДОВ</h1>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название склада</th>
+                        <th>Адрес</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="stock : ${stocks}">
+                        <td><a th:href="@{/stocks/{id}(id=${stock.id})}" th:text="${stock.name}"></a></td>
+                        <td th:text="${stock.address}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(stocks)}">
+                        <td colspan="2" style="text-align: center;">Склады не найдены</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div sec:authorize="hasAuthority('ADMIN')" style="margin-top: 30px; text-align: center;">
+                <a href="/newStock" class="btn btn-primary">Добавить склад</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

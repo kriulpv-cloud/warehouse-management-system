@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Списание №<span th:text="${writeOff.id}"></span></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">Складской Учет</a>
+            <nav>
+                <ul>
+                    <li><a href="/writeOffs">Списания</a></li>
+                    <li><a href="/logout" class="btn btn-danger">Выход</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1>Списание №<span th:text="${writeOff.id}"></span></h1>
+            
+            <div style="margin-bottom: 20px;">
+                <p><strong>Дата:</strong> <span th:text="${#temporals.format(writeOff.createdAt, 'dd.MM.yyyy HH:mm')}"></span></p>
+                <p><strong>Склад:</strong> <span th:text="${writeOff.stock.name}"></span></p>
+                <p><strong>Пользователь:</strong> <span th:text="${writeOff.user.firstname + ' ' + writeOff.user.lastname}"></span></p>
+            </div>
+            
+            <h3>Списанные товары</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Артикул</th>
+                        <th>Количество</th>
+                        <th>Цена</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${writeOff.writeOffItems}">
+                        <td th:text="${item.item.name}"></td>
+                        <td th:text="${item.item.id}"></td>
+                        <td th:text="${item.quantity}"></td>
+                        <td th:text="${item.item.price}"></td>
+                        <td th:text="${item.quantity * item.item.price}"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="actions" style="margin-top: 20px;">
+                <a th:href="@{/generateTorg16/{id}(id=${writeOff.id})}" class="btn">Сформировать ТОРГ-16</a>
+                <a href="/writeOffs" class="btn btn-secondary">← Назад</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

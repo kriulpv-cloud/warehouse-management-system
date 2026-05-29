@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список товаров - PRO СКЛАД</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">PRO СКЛАД</a>
+            <nav>
+                <ul>
+                    <li><a href="/stockItems">Сводка по товарам</a></li>
+                    <li><a href="/receipts">Операции</a></li>
+                    <li><a href="/profile">Профиль</a></li>
+                    <li><a href="/logout" class="btn-auth">Выйти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1 class="page-title">СПИСОК ТОВАРОВ</h1>
+            
+            <div class="search-container">
+                <form th:action="@{/items}" method="get" class="search-box">
+                    <input type="text" name="keyword" th:value="${keyword}" placeholder="Поиск..." class="form-control">
+                    <button type="submit" class="btn">Поиск</button>
+                    <a href="/items" class="btn btn-secondary">Очистить</a>
+                </form>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название товара</th>
+                        <th>Цена</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${items}">
+                        <td><a th:href="@{/items/{id}(id=${item.id})}" th:text="${item.name}"></a></td>
+                        <td th:text="${item.price} + 'Р'"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(items)}">
+                        <td colspan="2" style="text-align: center;">Товары не найдены</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div sec:authorize="hasAuthority('ADMIN')" style="margin-top: 30px; text-align: center;">
+                <a href="/newItem" class="btn btn-primary">Добавить товар</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

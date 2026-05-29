@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Сводка по товарам - PRO СКЛАД</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">PRO СКЛАД</a>
+            <nav>
+                <ul>
+                    <li><a href="/stockItems">Сводка по товарам</a></li>
+                    <li><a href="/receipts">Операции</a></li>
+                    <li><a href="/profile">Профиль</a></li>
+                    <li><a href="/logout" class="btn-auth">Выйти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1 class="page-title">СВОДКА ПО ТОВАРАМ</h1>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название товара</th>
+                        <th>Название склада</th>
+                        <th>Количество</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="stockItem : ${stockItems}">
+                        <td><a th:href="@{/items/{id}(id=${stockItem.item.id})}" th:text="${stockItem.item.name}"></a></td>
+                        <td><a th:href="@{/stocks/{id}(id=${stockItem.stock.id})}" th:text="${stockItem.stock.name}"></a></td>
+                        <td th:text="${stockItem.quantity} + ' шт'"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(stockItems)}">
+                        <td colspan="3" style="text-align: center;">Нет данных</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div sec:authorize="hasAuthority('ADMIN')" style="margin-top: 30px; text-align: center;">
+                <a href="/addItem" class="btn btn-primary">Добавить товар на склад</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

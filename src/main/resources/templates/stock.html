@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${stock.name}">Склад</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">Складской Учет</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/stocks">Склады</a></li>
+                    <li><a href="/logout" class="btn btn-danger">Выход</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1 th:text="${stock.name}">Название склада</h1>
+            
+            <div style="margin-bottom: 30px;">
+                <p><strong>ID:</strong> <span th:text="${stock.id}"></span></p>
+                <p><strong>Адрес:</strong> <span th:text="${stock.address}"></span></p>
+            </div>
+            
+            <h3>Товары на складе</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Артикул</th>
+                        <th>Количество</th>
+                        <th>Цена</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="stockItem : ${stockItems}">
+                        <td><a th:href="@{/items/{id}(id=${stockItem.item.id})}" th:text="${stockItem.item.name}"></a></td>
+                        <td th:text="${stockItem.item.id}"></td>
+                        <td th:text="${stockItem.quantity}"></td>
+                        <td th:text="${stockItem.item.price}"></td>
+                        <td th:text="${stockItem.quantity * stockItem.item.price}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(stockItems)}">
+                        <td colspan="5" style="text-align: center;">Нет товаров на складе</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="actions" sec:authorize="hasAuthority('ADMIN')" style="margin-top: 20px;">
+                <a th:href="@{/editStock/{id}(id=${stock.id})}" class="btn">Редактировать</a>
+                <form th:action="@{/deleteStock/{id}(id=${stock.id})}" method="post" style="display: inline;">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Вы уверены?')">Удалить</button>
+                </form>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <a href="/stocks" class="btn btn-secondary">← Назад к списку</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

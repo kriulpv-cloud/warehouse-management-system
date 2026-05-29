@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO СКЛАД - Система учета товаров на складах</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">PRO СКЛАД</a>
+            <nav sec:authorize="isAuthenticated()">
+                <ul>
+                    <li><a href="/stockItems">Сводка по товарам</a></li>
+                    <li><a href="/receipts">Операции</a></li>
+                    <li><a href="/profile">Профиль</a></li>
+                    <li><a href="/logout" class="btn-auth">Выйти</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons" sec:authorize="!isAuthenticated()">
+                <a href="/signIn" class="btn-auth">Вход</a>
+                <a href="/signUp" class="btn-auth">Регистрация</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>СКЛАДСКОЙ УЧЕТ</h1>
+        <p>С помощью данного веб-приложения ты сможешь эффективно управлять и контролировать запасы товаров на складах. Система позволяет автоматизировать процессы учета, приемки, списания и перемещения товаров, а также генерировать необходимые документы.</p>
+        <form action="/items" method="get" class="hero-search">
+            <input type="text" name="search" placeholder="Поиск товаров...">
+            <button type="submit">Поиск</button>
+        </form>
+    </div>
+</body>
+</html>

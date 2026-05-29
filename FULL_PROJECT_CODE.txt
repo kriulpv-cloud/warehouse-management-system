@@ -1,0 +1,272 @@
+================================================================================
+ПОЛНЫЙ КОД ПРОЕКТА: ИНФОРМАЦИОННАЯ СИСТЕМА УЧЕТА ТОВАРОВ НА СКЛАДАХ
+================================================================================
+
+Проект: Warehouse Management System
+Технологии: Java 11, Spring Boot 2.7.14, PostgreSQL, Thymeleaf, Apache POI
+Автор: Разработано на основе ВКР "Разработка информационной системы учёта товаров на складах на языке Java"
+
+================================================================================
+СТРУКТУРА ПРОЕКТА
+================================================================================
+
+warehouse-management-system/
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/website/
+│   │   │   ├── controllers/          # 11 контроллеров
+│   │   │   ├── models/               # 12 моделей (Entity)
+│   │   │   ├── repositories/         # 12 репозиториев
+│   │   │   ├── services/             # 22 сервиса (интерфейсы + реализации)
+│   │   │   ├── dto/                  # 2 DTO класса
+│   │   │   ├── security/             # 4 класса безопасности
+│   │   │   └── WarehouseManagementApplication.java
+│   │   └── resources/
+│   │       ├── static/
+│   │       │   ├── css/style.css
+│   │       │   └── documents/
+│   │       ├── templates/            # 25 HTML шаблонов
+│   │       └── application.properties
+├── pom.xml
+├── README.md
+├── .gitignore
+└── database_init.sql
+
+================================================================================
+СПИСОК ВСЕХ ФАЙЛОВ ПРОЕКТА
+================================================================================
+
+КОНФИГУРАЦИОННЫЕ ФАЙЛЫ:
+1. pom.xml - Maven конфигурация с зависимостями
+2. application.properties - Настройки приложения
+3. .gitignore - Игнорируемые файлы для Git
+4. README.md - Документация проекта
+5. database_init.sql - SQL скрипт инициализации БД
+
+ГЛАВНЫЙ КЛАСС:
+6. WarehouseManagementApplication.java - Точка входа приложения
+
+МОДЕЛИ (12 файлов):
+7. User.java - Пользователь
+8. Item.java - Товар
+9. Image.java - Изображение товара
+10. Stock.java - Склад
+11. StockItem.java - Товар на складе
+12. Receipt.java - Приемка
+13. ReceiptItem.java - Товар в приемке
+14. Transfer.java - Перемещение
+15. TransferItem.java - Товар в перемещении
+16. WriteOff.java - Списание
+17. WriteOffItem.java - Товар в списании
+18. Document.java - Документ
+
+РЕПОЗИТОРИИ (12 файлов):
+19. UserRepository.java
+20. ItemRepository.java
+21. ImageRepository.java
+22. StockRepository.java
+23. StockItemRepository.java
+24. ReceiptRepository.java
+25. ReceiptItemRepository.java
+26. TransferRepository.java
+27. TransferItemRepository.java
+28. WriteOffRepository.java
+29. WriteOffItemRepository.java
+30. DocumentRepository.java
+
+DTO (2 файла):
+31. SignUpDto.java - DTO для регистрации
+32. UserDto.java - DTO пользователя
+
+SECURITY (4 файла):
+33. CustomUserDetails.java - Детали пользователя для Spring Security
+34. CustomUserDetailsService.java - Сервис загрузки пользователя
+35. PasswordEncoderConfig.java - Конфигурация шифрования паролей
+36. WebSecurityConfig.java - Конфигурация безопасности
+
+СЕРВИСЫ (22 файла - интерфейсы + реализации):
+37-38. SignUpService.java + SignUpServiceImpl.java
+39-40. UsersService.java + UsersServiceImpl.java
+41-42. ItemsService.java + ItemsServiceImpl.java
+43-44. StocksService.java + StocksServiceImpl.java
+45-46. StockItemsService.java + StockItemsServiceImpl.java
+47-48. ReceiptsService.java + ReceiptsServiceImpl.java
+49-50. ReceiptItemsService.java + ReceiptItemsServiceImpl.java
+51-52. TransfersService.java + TransfersServiceImpl.java
+53-54. TransferItemsService.java + TransferItemsServiceImpl.java
+55-56. WriteOffService.java + WriteOffServiceImpl.java
+57-58. WriteOffItemsService.java + WriteOffItemsServiceImpl.java
+59-60. DocumentsService.java + DocumentsServiceImpl.java
+61-62. ExcelGenerationService.java + ExcelGenerationServiceImpl.java
+
+КОНТРОЛЛЕРЫ (11 файлов):
+63. HomeController.java - Главная страница
+64. SignUpController.java - Регистрация
+65. SignInController.java - Вход
+66. UsersController.java - Управление пользователями
+67. ItemController.java - Управление товарами
+68. StockController.java - Управление складами
+69. StockItemsController.java - Товары на складах
+70. ReceiptController.java - Приемки
+71. TransferController.java - Перемещения
+72. WriteOffController.java - Списания
+73. DocumentController.java - Документы
+
+HTML ШАБЛОНЫ (25 файлов):
+74. index.html - Главная страница
+75. sign_in.html - Страница входа
+76. sign_up.html - Страница регистрации
+77. items.html - Список товаров
+78. item.html - Детали товара
+79. itemForm.html - Форма создания товара
+80. editItemForm.html - Форма редактирования товара
+81. stocks.html - Список складов
+82. stock.html - Детали склада
+83. stockForm.html - Форма создания склада
+84. editStockForm.html - Форма редактирования склада
+85. stockItems.html - Сводка по товарам
+86. addItem.html - Добавление товара на склад
+87. receipts.html - Список приемок
+88. receipt.html - Детали приемки
+89. receiptForm.html - Форма создания приемки
+90. transfers.html - Список перемещений
+91. transfer.html - Детали перемещения
+92. transferForm.html - Форма создания перемещения
+93. write_offs.html - Список списаний
+94. write_off.html - Детали списания
+95. writeOffForm.html - Форма создания списания
+96. docs.html - Список документов
+97. users.html - Список пользователей
+98. error.html - Страница ошибки
+
+CSS:
+99. style.css - Основные стили приложения
+
+ИТОГО: 99 файлов
+
+================================================================================
+ИНСТРУКЦИЯ ПО ЗАПУСКУ
+================================================================================
+
+1. УСТАНОВКА POSTGRESQL:
+   - Скачайте PostgreSQL с https://www.postgresql.org/download/
+   - Установите PostgreSQL
+   - Запомните пароль для пользователя postgres
+
+2. СОЗДАНИЕ БАЗЫ ДАННЫХ:
+   - Откройте pgAdmin или psql
+   - Выполните команду: CREATE DATABASE warehouse_db;
+   - Или выполните скрипт database_init.sql
+
+3. НАСТРОЙКА ПРИЛОЖЕНИЯ:
+   - Откройте src/main/resources/application.properties
+   - Измените параметры подключения к БД при необходимости:
+     spring.datasource.username=postgres
+     spring.datasource.password=ваш_пароль
+
+4. СБОРКА ПРОЕКТА:
+   - Откройте терминал в корне проекта
+   - Выполните: mvn clean install
+
+5. ЗАПУСК ПРИЛОЖЕНИЯ:
+   - Выполните: mvn spring-boot:run
+   - Или: java -jar target/warehouse-management-system-1.0.0.jar
+
+6. ДОСТУП К ПРИЛОЖЕНИЮ:
+   - Откройте браузер: http://localhost:8080
+   - Зарегистрируйтесь в системе
+   - Для получения прав ADMIN выполните в БД:
+     UPDATE users SET role = 'ADMIN' WHERE email = 'ваш_email';
+
+================================================================================
+ОСНОВНЫЕ ФУНКЦИИ СИСТЕМЫ
+================================================================================
+
+1. АВТОРИЗАЦИЯ И РЕГИСТРАЦИЯ
+   - Регистрация новых пользователей
+   - Вход в систему с запоминанием сессии
+   - Разграничение прав доступа (USER/ADMIN)
+
+2. УПРАВЛЕНИЕ ТОВАРАМИ
+   - Создание товара с фото (до 3 изображений)
+   - Редактирование информации о товаре
+   - Удаление товара
+   - Поиск товаров по названию
+
+3. УПРАВЛЕНИЕ СКЛАДАМИ
+   - Создание склада
+   - Редактирование склада
+   - Удаление склада
+   - Просмотр товаров на складе
+
+4. СВОДКА ПО ТОВАРАМ
+   - Просмотр всех товаров на всех складах
+   - Информация о количестве и стоимости
+
+5. ПРИЕМКА ТОВАРОВ
+   - Оформление поступления от поставщика
+   - Автоматическое обновление остатков
+   - Формирование документов: Накладная, ТОРГ-1
+
+6. ПЕРЕМЕЩЕНИЕ ТОВАРОВ
+   - Перемещение между складами
+   - Автоматическое обновление остатков
+   - Формирование документа: ТОРГ-13
+
+7. СПИСАНИЕ ТОВАРОВ
+   - Списание товаров со склада
+   - Автоматическое уменьшение остатков
+   - Формирование документа: ТОРГ-16
+
+8. ДОКУМЕНТЫ
+   - Автоматическая генерация Excel документов
+   - Скачивание сформированных документов
+   - История всех документов
+
+================================================================================
+ТЕХНИЧЕСКИЕ ДЕТАЛИ
+================================================================================
+
+БАЗА ДАННЫХ:
+- 12 таблиц с внешними ключами
+- Индексы для оптимизации запросов
+- Каскадное удаление связанных записей
+
+БЕЗОПАСНОСТЬ:
+- Шифрование паролей (BCrypt)
+- Spring Security для аутентификации
+- Разграничение доступа по ролям
+- Защита от несанкционированного доступа
+
+АРХИТЕКТУРА:
+- MVC паттерн
+- Слоистая архитектура (Controller-Service-Repository)
+- Dependency Injection через Spring
+- ORM через Hibernate/JPA
+
+ГЕНЕРАЦИЯ ДОКУМЕНТОВ:
+- Apache POI для создания Excel файлов
+- Автоматическое заполнение шаблонов
+- Сохранение в файловой системе
+
+================================================================================
+ПРИМЕЧАНИЯ
+================================================================================
+
+- Все файлы проекта находятся в директории warehouse-management-system
+- Для полноценной работы требуется Java 11+, Maven 3.6+, PostgreSQL 12+
+- Сгенерированные документы сохраняются в src/main/resources/static/documents/
+- Изображения товаров хранятся в базе данных в виде BYTEA
+- Система поддерживает кириллицу в названиях и описаниях
+
+================================================================================
+КОНТАКТЫ И ПОДДЕРЖКА
+================================================================================
+
+Документация Spring Boot: https://spring.io/projects/spring-boot
+Документация PostgreSQL: https://www.postgresql.org/docs/
+Документация Apache POI: https://poi.apache.org/
+
+================================================================================
+КОНЕЦ ФАЙЛА
+================================================================================

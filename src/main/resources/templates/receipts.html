@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Приемки</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">Складской Учет</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/receipts">Приемка</a></li>
+                    <li><a href="/transfers">Перемещение</a></li>
+                    <li><a href="/writeOffs">Списание</a></li>
+                    <li><a href="/documents">Документы</a></li>
+                    <li><a href="/logout" class="btn btn-danger">Выход</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1>Приемки товаров</h1>
+            
+            <div style="margin-bottom: 20px;">
+                <a href="/newReceipt" class="btn btn-success">+ Новая приемка</a>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Дата</th>
+                        <th>Поставщик</th>
+                        <th>Склад</th>
+                        <th>Количество позиций</th>
+                        <th>Пользователь</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="receipt : ${receipts}">
+                        <td th:text="${receipt.id}"></td>
+                        <td th:text="${#temporals.format(receipt.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+                        <td th:text="${receipt.supplier}"></td>
+                        <td th:text="${receipt.stock.name}"></td>
+                        <td th:text="${receipt.quantity}"></td>
+                        <td th:text="${receipt.user.firstname + ' ' + receipt.user.lastname}"></td>
+                        <td>
+                            <a th:href="@{/receipts/{id}(id=${receipt.id})}" class="btn">Просмотр</a>
+                            <a th:href="@{/generateTorg1/{id}(id=${receipt.id})}" class="btn btn-success">ТОРГ-1</a>
+                            <a th:href="@{/generateNakladnaya/{id}(id=${receipt.id})}" class="btn btn-primary">Накладная</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(receipts)}">
+                        <td colspan="7" style="text-align: center;">Приемки не найдены</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

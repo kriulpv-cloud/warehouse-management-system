@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Тест кнопок генерации документов</title>
+</head>
+<body>
+    <h1>Тест кнопок генерации документов</h1>
+    
+    <h2>Приемки (Receipts)</h2>
+    <p>Попробуйте эти ссылки с ID существующей приемки (например, 1):</p>
+    <ul>
+        <li><a href="http://localhost:8080/generateTorg1/1" target="_blank">ТОРГ-1 для приемки #1</a></li>
+        <li><a href="http://localhost:8080/generateNakladnaya/1" target="_blank">Накладная для приемки #1</a></li>
+    </ul>
+    
+    <h2>Перемещения (Transfers)</h2>
+    <p>Попробуйте эту ссылку с ID существующего перемещения (например, 1):</p>
+    <ul>
+        <li><a href="http://localhost:8080/generateTorg13/1" target="_blank">ТОРГ-13 для перемещения #1</a></li>
+    </ul>
+    
+    <h2>Списания (WriteOffs)</h2>
+    <p>Попробуйте эту ссылку с ID существующего списания (например, 1):</p>
+    <ul>
+        <li><a href="http://localhost:8080/generateTorg16/1" target="_blank">ТОРГ-16 для списания #1</a></li>
+    </ul>
+    
+    <hr>
+    <p><strong>Примечание:</strong> Замените ID (1) на реальные ID из вашей базы данных.</p>
+    <p>Если вы не авторизованы, вас перенаправит на страницу входа.</p>
+    <p>Учетные данные: admin@example.com / admin123</p>
+</body>
+</html>

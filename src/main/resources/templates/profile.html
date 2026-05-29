@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - PRO СКЛАД</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">PRO СКЛАД</div>
+                <nav>
+                    <a th:href="@{/}">Главная</a>
+                    <a th:href="@{/items}">Товары</a>
+                    <a th:href="@{/stocks}">Склады</a>
+                    <a th:href="@{/receipts}">Приемки</a>
+                    <a th:href="@{/transfers}">Перемещения</a>
+                    <a th:href="@{/writeOffs}">Списания</a>
+                    <a th:href="@{/documents}">Документы</a>
+                    <a th:href="@{/settings}">Настройки</a>
+                    <a th:href="@{/profile}" class="active">Профиль</a>
+                    <a th:href="@{/logout}">Выход</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Профиль пользователя</h1>
+        
+        <div class="profile-card">
+            <div class="profile-section">
+                <h2>Личная информация</h2>
+                
+                <div class="profile-field">
+                    <label>Имя:</label>
+                    <span th:text="${user.firstname}">Имя</span>
+                </div>
+                
+                <div class="profile-field">
+                    <label>Фамилия:</label>
+                    <span th:text="${user.lastname}">Фамилия</span>
+                </div>
+                
+                <div class="profile-field">
+                    <label>Email:</label>
+                    <span th:text="${user.email}">email@example.com</span>
+                </div>
+                
+                <div class="profile-field">
+                    <label>Роль:</label>
+                    <span th:text="${user.role}">USER</span>
+                </div>
+            </div>
+            
+            <div class="profile-actions">
+                <a th:href="@{/}" class="btn btn-primary">Вернуться на главную</a>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 PRO СКЛАД. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>

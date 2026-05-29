@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Документы</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">Складской Учет</a>
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/receipts">Приемка</a></li>
+                    <li><a href="/transfers">Перемещение</a></li>
+                    <li><a href="/writeOffs">Списание</a></li>
+                    <li><a href="/documents">Документы</a></li>
+                    <li><a href="/logout" class="btn btn-danger">Выход</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1>Сформированные документы</h1>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Название</th>
+                        <th>Дата создания</th>
+                        <th>ID операции</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="document : ${documents}">
+                        <td th:text="${document.id}"></td>
+                        <td th:text="${document.name}"></td>
+                        <td th:text="${#temporals.format(document.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+                        <td th:text="${document.operationId}"></td>
+                        <td>
+                            <a th:href="@{/download/{id}(id=${document.id})}" class="btn">Скачать</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(documents)}">
+                        <td colspan="5" style="text-align: center;">Документы не найдены</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

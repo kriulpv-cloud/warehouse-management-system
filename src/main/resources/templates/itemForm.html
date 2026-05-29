@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление товара - PRO СКЛАД</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">PRO СКЛАД</a>
+            <nav>
+                <ul>
+                    <li><a href="/stockItems">Сводка по товарам</a></li>
+                    <li><a href="/receipts">Операции</a></li>
+                    <li><a href="/profile">Профиль</a></li>
+                    <li><a href="/logout" class="btn-auth">Выйти</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h1 class="page-title">ДОБАВЛЕНИЕ ТОВАРА</h1>
+            
+            <form th:action="@{/newItem}" method="post" enctype="multipart/form-data" style="max-width: 600px; margin: 0 auto;">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Аккумулятор" required>
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="description" name="description" class="form-control" rows="4" placeholder="Аккумулятор для автомобилей LADA"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <input type="number" id="price" name="price" class="form-control" placeholder="3 990" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="file1" style="color: #888;">Первая фотография:</label>
+                    <input type="file" id="file1" name="file1" class="form-control" accept="image/*">
+                </div>
+                
+                <div class="form-group">
+                    <label for="file2" style="color: #888;">Вторая фотография:</label>
+                    <input type="file" id="file2" name="file2" class="form-control" accept="image/*">
+                </div>
+                
+                <div class="form-group">
+                    <label for="file3" style="color: #888;">Третья фотография:</label>
+                    <input type="file" id="file3" name="file3" class="form-control" accept="image/*">
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
